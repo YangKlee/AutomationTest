@@ -1,0 +1,83 @@
+# ====================================
+# Compiled Class files & Binaries
+# ====================================
+*.class
+*.log
+*.ctxt
+*.bluej
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# ====================================
+# Build Tools (Maven & Gradle)
+# ====================================
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ====================================
+# IDEs & Code Editors
+# ====================================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.recommenders/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbproject/netbeans.xml
+/testresult/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# ====================================
+# Environment & OS Files
+# ====================================
+.env
+.env.local
+.DS_Store
+Thumbs.db
+Desktop.ini
