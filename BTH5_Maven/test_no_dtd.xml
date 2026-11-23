@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Ecommerce Multi-Suite" verbose="1">
+    <test name="Flipkart Test Suite">
+        <classes>
+            <class name="com.suite1.Flipkart"/>
+        </classes>
+    </test>
+    <test name="Snapdeal Test Suite">
+        <classes>
+            <class name="com.suite2.Snapdeal"/>
+        </classes>
+    </test>
+</suite>

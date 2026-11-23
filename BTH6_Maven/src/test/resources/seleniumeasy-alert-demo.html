@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Selenium Easy Demo - Automate All Scenarios</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f8f9fa; }
+    .panel { background: #fff; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 20px; }
+    .panel-heading { background: #337ab7; color: #fff; padding: 10px 15px; font-weight: bold; }
+    .panel-body { padding: 15px; }
+    button { background: #337ab7; color: #fff; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container-fluid text-center" id="easycont">
+    <div class="row">
+      <div class="col-md-3 sidenav"></div>
+      <div class="col-md-6 text-left">
+        <div class="panel panel-primary">
+          <div class="panel-heading">Java Script Alert Box</div>
+          <div class="panel-body">
+            <p>Click the button to display an alert box.</p>
+            <button class="btn btn-default" onclick="myAlertFunction()">Click me!</button>
+          </div>
+        </div>
+
+        <div class="panel panel-primary">
+          <div class="panel-heading">Java Script Confirm Box</div>
+          <div class="panel-body">
+            <p>Click the button to display a confirm box.</p>
+            <button class="btn btn-default btn-lg" onclick="myConfirmFunction()">Click me!</button>
+            <p id="confirm-demo"></p>
+          </div>
+        </div>
+
+        <div class="panel panel-primary">
+          <div class="panel-heading">Java Script Alert Box</div>
+          <div class="panel-body">
+            <p>Click below button for prompt box.</p>
+            <button class="btn btn-default btn-lg" onclick="myPromptFunction()">Click for Prompt Box</button>
+            <p id="prompt-demo"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function myAlertFunction() {
+      alert("I am an alert box!");
+    }
+    function myConfirmFunction() {
+      var x;
+      if (confirm("Press a button!") === true) {
+        x = "You pressed OK!";
+      } else {
+        x = "You pressed Cancel!";
+      }
+      document.getElementById("confirm-demo").innerHTML = x;
+    }
+    function myPromptFunction() {
+      var person = prompt("Please enter your name", "Harry Potter");
+      if (person != null) {
+        document.getElementById("prompt-demo").innerHTML = "You have entered '" + person + "' !";
+      }
+    }
+  </script>
+</body>
+</html>

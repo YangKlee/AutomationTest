@@ -15,7 +15,7 @@
 		</list>
 	</section>
 	<section name="MavenProjectWizardArchetypePage">
-		<item key="catalog" value="All Catalogs"/>
+		<item key="catalog" value="internal"/>
 		<list key="projectNameTemplate">
 			<item value="[artifactId]"/>
 			<item value="[artifactId]-TRUNK"/>
@@ -27,15 +27,18 @@
 	</section>
 	<section name="Maven2ProjectWizardArchifactPage">
 		<list key="package">
+			<item value="com.AutotestingSelenium"/>
 			<item value="com.BTH3.BTH5_Maven"/>
 			<item value="com.BTH3.BTH4_Maven"/>
 			<item value="com.BTH3.BTH3_Maven"/>
 			<item value="com.BTH3.BTH3"/>
 		</list>
 		<list key="groupId">
+			<item value="com"/>
 			<item value="com.BTH3"/>
 		</list>
 		<list key="artifactId">
+			<item value="AutotestingSelenium"/>
 			<item value="BTH5_Maven"/>
 			<item value="BTH4_Maven"/>
 			<item value="BTH3_Maven"/>
@@ -75,5 +78,18 @@
 	<section name="org.eclipse.m2e.core.pom.overview">
 	</section>
 	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\yangk\eclipse-workspace\AutomationTesting"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
 	</section>
 </section>

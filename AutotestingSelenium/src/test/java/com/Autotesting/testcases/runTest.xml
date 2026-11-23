@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AutomationTesting POM Suite" verbose="1">
+
+    <parameter name="browserType" value="chrome"/>
+
+    <test name="OrangeHRM POM Tests">
+        <classes>
+            <class name="com.Autotesting.testcases.SignInTest"/>
+            <class name="com.Autotesting.testcases.DashboardTest"/>
+        </classes>
+    </test>
+
+    <test name="Google Search Tests">
+        <classes>
+            <class name="com.Autotesting.testcases.GoogleSearchTest"/>
+        </classes>
+    </test>
+
+    <test name="Guru99 Elements Tests">
+        <classes>
+            <class name="com.Autotesting.testcases.GuruElementsTest"/>
+        </classes>
+    </test>
+
+    <test name="Flipkart Test Suite">
+        <classes>
+            <class name="com.Autotesting.testcases.FlipkartTest"/>
+        </classes>
+    </test>
+
+    <test name="Snapdeal Test Suite">
+        <classes>
+            <class name="com.Autotesting.testcases.SnapdealTest"/>
+        </classes>
+    </test>
+
+</suite>
