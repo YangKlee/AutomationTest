@@ -1,0 +1,4 @@
+testCase,email,password,expectedName,expectedResult,expectedErrorMessage
+TC_LOGIN_CSV_01,pom_login_{runId}@example.com,Password@123,Auto Login User,SUCCESS,
+TC_LOGIN_CSV_02,pom_login_{runId}@example.com,WrongPass!999,,FAILURE,Your email or password is incorrect!
+TC_LOGIN_CSV_03,nonexistent_csv_99999@example.com,Password@123,,FAILURE,Your email or password is incorrect!

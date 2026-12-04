@@ -3,47 +3,44 @@ package com.BTH6.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho Guru99 NewTours Country Dropdown - dùng Actions click trước khi chọn
+ * Page Object cho Guru99 NewTours Country Dropdown.
  */
-public class GuruNewToursPage {
+public class GuruNewToursPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "https://demo.guru99.com/test/newtours/register.php";
-
+    // ==================== LOCATORS ====================
     private final By countryDropdown = By.name("country");
 
     public GuruNewToursPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public void openPage() {
-        driver.get(PAGE_URL);
-        validateHelper.waitForPageLoaded();
+        openUrl(ConfigReader.get("url.guru.newtours"));
     }
 
     public void selectCountryByText(String text) {
-        validateHelper.selectOptionByText(countryDropdown, text);
+        selectOptionByText(countryDropdown, text);
     }
 
     public void selectCountryByValue(String value) {
-        validateHelper.selectOptionByValue(countryDropdown, value);
+        selectOptionByValue(countryDropdown, value);
     }
 
     public void selectCountryByIndex(int index) {
-        validateHelper.selectOptionByIndex(countryDropdown, index);
+        selectOptionByIndex(countryDropdown, index);
     }
 
     public String getSelectedCountryText() {
-        return validateHelper.getSelectedOptionText(countryDropdown);
+        return getSelectedOptionText(countryDropdown);
     }
 
     public String getSelectedCountryValue() {
-        return validateHelper.getSelectedOptionValue(countryDropdown);
+        return getSelectedOptionValue(countryDropdown);
     }
 }

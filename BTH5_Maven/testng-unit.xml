@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="BTH5 Framework Unit Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.bth5.reports.TestReportListener"/>
+    </listeners>
+
+    <test name="Framework Sanity Tests">
+        <classes>
+            <class name="com.bth5.tests.FrameworkSanityTest"/>
+        </classes>
+    </test>
+
+</suite>

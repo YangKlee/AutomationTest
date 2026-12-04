@@ -3,19 +3,15 @@ package com.BTH6.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho bài thực hành xử lý Popup Window (Guru99 Popup Demo)
- * Sử dụng Actions class cho thao tác click/nhập liệu và getWindowHandles() để chuyển cửa sổ.
+ * Page Object cho bài thực hành xử lý Popup Window (Guru99 Popup Demo).
  */
-public class PopupWindowPage {
+public class PopupWindowPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "https://demo.guru99.com/popup.php";
-
+    // ==================== LOCATORS ====================
     private final By clickHereLink = By.xpath("//a[contains(@href,'articles_popup.php')]");
     private final By emailInput = By.name("emailid");
     private final By submitBtn = By.name("btnLogin");
@@ -25,14 +21,14 @@ public class PopupWindowPage {
     private String mainWindowHandle;
 
     public PopupWindowPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public void openPage() {
-        driver.get(PAGE_URL);
-        validateHelper.waitForPageLoaded();
-        mainWindowHandle = validateHelper.getCurrentWindowHandle();
+        openUrl(ConfigReader.get("url.guru.popup"));
+        mainWindowHandle = getCurrentWindowHandle();
     }
 
     public String getMainWindowHandle() {
@@ -40,34 +36,34 @@ public class PopupWindowPage {
     }
 
     public String openPopupAndSwitch() {
-        mainWindowHandle = validateHelper.getCurrentWindowHandle();
-        validateHelper.clickElement(clickHereLink);
-        return validateHelper.switchToNewWindow(mainWindowHandle);
+        mainWindowHandle = getCurrentWindowHandle();
+        clickElement(clickHereLink);
+        return switchToNewWindow(mainWindowHandle);
     }
 
     public void submitEmailInPopup(String email) {
-        validateHelper.setText(emailInput, email);
-        validateHelper.clickElement(submitBtn);
-        validateHelper.waitForPageLoaded();
+        setText(emailInput, email);
+        clickElement(submitBtn);
+        waitForPageLoaded();
     }
 
     public boolean isAccessDetailsDisplayed() {
-        return validateHelper.verifyElementDisplayed(accessDetailsHeading);
+        return isElementDisplayed(accessDetailsHeading);
     }
 
     public String getGeneratedUserId() {
-        return validateHelper.getText(userIdCell);
+        return getText(userIdCell);
     }
 
-    public int getWindowCount() {
-        return validateHelper.getWindowCount();
+    public int getOpenWindowCount() {
+        return getWindowCount();
     }
 
     public void closePopupAndReturnToMain() {
-        validateHelper.closeCurrentWindowAndSwitchBack(mainWindowHandle);
+        closeCurrentWindowAndSwitchBack(mainWindowHandle);
     }
 
     public boolean isMainClickHereVisible() {
-        return validateHelper.verifyElementDisplayed(clickHereLink);
+        return isElementDisplayed(clickHereLink);
     }
 }

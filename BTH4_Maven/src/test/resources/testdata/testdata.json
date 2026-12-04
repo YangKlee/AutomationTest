@@ -1,0 +1,23 @@
+{
+  "lab01": {
+    "radioOption": "Yes",
+    "expectedResultContains": "Radio button is checked and it's value is Yes"
+  },
+  "lab02": {
+    "expectedRadioCount": 2,
+    "expectedRadioValues": ["Yes", "No"]
+  },
+  "lab03": {
+    "countryByVisibleText": "ANTARCTICA",
+    "countryByValue": "ALBANIA",
+    "countryByIndex": 1,
+    "fruitByVisibleText": "Banana",
+    "fruitByIndex": 1,
+    "expectedFruitAtIndex1": "Apple"
+  },
+  "lab04": {
+    "expectedTitle": "OrangeHRM",
+    "demoUsername": "Admin",
+    "demoPassword": "admin123"
+  }
+}

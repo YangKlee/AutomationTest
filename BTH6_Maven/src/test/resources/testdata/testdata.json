@@ -1,0 +1,49 @@
+{
+  "alert": {
+    "simpleAlertExpectedSubstring": "alert box",
+    "confirmAlertExpectedText": "Press a button!",
+    "confirmAcceptResult": "You pressed OK!",
+    "confirmDismissResult": "You pressed Cancel!",
+    "promptInputName": "Anh Tester",
+    "promptResultPrefix": "You have entered '",
+    "promptResultSuffix": "' !"
+  },
+  "actionsRobot": {
+    "expectedContextMenuAlert": "clicked: edit",
+    "expectedDoubleClickSubstring": "You double clicked me",
+    "expectedDroppedBank": "BANK",
+    "expectedDroppedAmount": "5000",
+    "expectedTooltipSubstring": "You hovered over the Button",
+    "shiftInputLowercase": "anhtester",
+    "shiftExpectedUppercase": "ANHTESTER",
+    "loginEmail": "anhtester@example.com",
+    "loginPassword": "123456"
+  },
+  "popup": {
+    "email": "bth6.student@example.com",
+    "expectedWindowCountOpened": 2,
+    "expectedWindowCountClosed": 1
+  },
+  "iframe": {
+    "expectedFrameHeading": "This is a sample page",
+    "expectedFramesMainHeading": "Frames",
+    "expectedParentFrameSubstring": "Parent frame",
+    "expectedChildFrameSubstring": "Child Iframe",
+    "expectedNestedMainHeading": "Nested Frames"
+  },
+  "previousLabs": {
+    "google": {
+      "keyword": "Anh Tester"
+    },
+    "orangehrm": {
+      "expectedTitle": "OrangeHRM",
+      "username": "Admin",
+      "password": "admin123"
+    },
+    "guru": {
+      "minRadioCount": 2,
+      "countryByText": "VIETNAM",
+      "countryByValue": "ALBANIA"
+    }
+  }
+}

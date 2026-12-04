@@ -1,52 +1,51 @@
 package com.BTH6.pages;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho trang My Info OrangeHRM
+ * Page Object cho trang My Info OrangeHRM.
  */
-public class MyInfoPage {
+public class MyInfoPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
+    // ==================== LOCATORS ====================
     private final By firstNameInput = By.name("firstName");
     private final By middleNameInput = By.name("middleName");
     private final By lastNameInput = By.name("lastName");
 
     public MyInfoPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public boolean isLoaded() {
-        if (!validateHelper.verifyElementDisplayed(firstNameInput)) {
+        if (!isElementDisplayed(firstNameInput)) {
             return false;
         }
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(15))
-                    .until(d -> !validateHelper.getAttribute(firstNameInput, "value").trim().isEmpty());
+            waitForCondition(
+                    d -> !getAttribute(firstNameInput, "value").trim().isEmpty(),
+                    ConfigReader.getExplicitWait()
+            );
         } catch (Exception ignored) {
         }
         return true;
     }
 
     public String getFirstName() {
-        return validateHelper.getAttribute(firstNameInput, "value");
+        return getAttribute(firstNameInput, "value");
     }
 
     public String getMiddleName() {
-        return validateHelper.getAttribute(middleNameInput, "value");
+        return getAttribute(middleNameInput, "value");
     }
 
     public String getLastName() {
-        return validateHelper.getAttribute(lastNameInput, "value");
+        return getAttribute(lastNameInput, "value");
     }
 
     public String getFullName() {

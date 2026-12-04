@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BTH4 Automation Testing POM Suite" verbose="1">
+
+    <!-- Browser Parameter: chrome, firefox, edge -->
+    <parameter name="browser" value="chrome"/>
+
+    <test name="Lab01 - Guru99 Ajax Radio">
+        <classes>
+            <class name="com.bth4.tests.Lab01AjaxRadioTest"/>
+        </classes>
+    </test>
+
+    <test name="Lab02 - Guru99 Ajax Radio List">
+        <classes>
+            <class name="com.bth4.tests.Lab02AjaxRadioListTest"/>
+        </classes>
+    </test>
+
+    <test name="Lab03 - Radio, Checkbox and Dropdowns">
+        <classes>
+            <class name="com.bth4.tests.Lab03RadioCheckboxDropdownTest"/>
+        </classes>
+    </test>
+
+    <test name="Lab04 - OrangeHRM Title">
+        <classes>
+            <class name="com.bth4.tests.Lab04OrangeHrmTitleTest"/>
+        </classes>
+    </test>
+
+</suite>

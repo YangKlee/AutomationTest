@@ -3,43 +3,42 @@ package com.BTH6.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
 
 /**
- * POM cho trang Dashboard OrangeHRM - sử dụng Actions class cho các thao tác điều hướng
+ * Page Object cho trang Dashboard OrangeHRM.
  */
-public class DashboardPage {
+public class DashboardPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
+    // ==================== LOCATORS ====================
     private final By dashboardHeader = By.xpath("//h6[contains(@class,'oxd-topbar-header-breadcrumb-module')]");
     private final By menuMyInfo = By.xpath("//aside//nav//ul//li//a[contains(@href, '/pim/viewMyDetails')]");
     private final By userDropdown = By.xpath("//span[contains(@class,'oxd-userdropdown-tab')]");
     private final By logoutLink = By.xpath("//a[contains(text(),'Logout')]");
 
     public DashboardPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public boolean isDashboardLoaded() {
-        return validateHelper.verifyElementDisplayed(dashboardHeader);
+        return isElementDisplayed(dashboardHeader);
     }
 
     public String getDashboardHeaderTitle() {
-        return validateHelper.getText(dashboardHeader);
+        return getText(dashboardHeader);
     }
 
     public MyInfoPage navigateToMyInfo() {
-        validateHelper.clickElement(menuMyInfo);
-        validateHelper.waitForPageLoaded();
+        clickElement(menuMyInfo);
+        waitForPageLoaded();
         return new MyInfoPage(driver);
     }
 
     public SignInPage logout() {
-        validateHelper.clickElement(userDropdown);
-        validateHelper.clickElement(logoutLink);
+        clickElement(userDropdown);
+        clickElement(logoutLink);
         return new SignInPage(driver);
     }
 }

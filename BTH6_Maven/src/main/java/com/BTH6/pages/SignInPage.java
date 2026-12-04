@@ -3,18 +3,15 @@ package com.BTH6.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho trang đăng nhập OrangeHRM - mọi thao tác nhập liệu và click sử dụng Actions class
+ * Page Object cho trang đăng nhập OrangeHRM.
  */
-public class SignInPage {
+public class SignInPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "https://opensource-demo.orangehrmlive.com/";
-
+    // ==================== LOCATORS ====================
     private final By usernameInput = By.xpath("//input[@name='username']");
     private final By passwordInput = By.xpath("//input[@name='password']");
     private final By loginButton = By.xpath("//button[@type='submit']");
@@ -22,36 +19,47 @@ public class SignInPage {
     private final By alertErrorMessage = By.xpath("//div[contains(@class,'oxd-alert-content')]//p");
 
     public SignInPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
+
+    // ==================== BUSINESS METHODS ====================
 
     public void openPage() {
-        driver.get(PAGE_URL);
-        validateHelper.waitForPageLoaded();
+        openUrl(ConfigReader.get("url.orangehrm"));
     }
 
-    public DashboardPage signIn(String username, String password) {
-        validateHelper.setText(usernameInput, username);
-        validateHelper.setText(passwordInput, password);
-        validateHelper.clickElement(loginButton);
+    public void enterUsername(String username) {
+        setText(usernameInput, username);
+    }
+
+    public void enterPassword(String password) {
+        setText(passwordInput, password);
+    }
+
+    public DashboardPage clickLoginButton() {
+        clickElement(loginButton);
         return new DashboardPage(driver);
     }
 
-    public boolean verifySignInPageTitle(String expectedTitle) {
-        return validateHelper.verifyPageTitle(expectedTitle);
+    public DashboardPage loginAs(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        return clickLoginButton();
     }
 
-    public boolean verifyLoginHeading(String expectedHeading) {
-        return validateHelper.verifyElementText(loginHeading, expectedHeading);
+    public boolean isTitleMatching(String expectedTitle) {
+        return verifyPageTitle(expectedTitle);
+    }
+
+    public boolean isLoginHeadingMatching(String expectedHeading) {
+        return verifyElementText(loginHeading, expectedHeading);
     }
 
     public String getErrorMessage() {
-        return validateHelper.getText(alertErrorMessage);
+        return getText(alertErrorMessage);
     }
 
     public boolean isLoaded() {
-        return validateHelper.verifyElementDisplayed(usernameInput)
-                && validateHelper.verifyElementDisplayed(loginButton);
+        return isElementDisplayed(usernameInput) && isElementDisplayed(loginButton);
     }
 }

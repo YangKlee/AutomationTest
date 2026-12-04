@@ -2,36 +2,38 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="BTH6 Automation Testing POM Suite" verbose="1">
 
-    <!-- Browser Parameter: chrome, firefox, edge -->
+    <!-- TestListener đã được gắn trực tiếp qua @Listeners(TestListener.class) trên BaseTest -->
+
+    <!-- Browser Parameter: chrome, firefox, edge (có thể ghi đè qua -Dbrowser=...) -->
     <parameter name="browserType" value="chrome"/>
 
     <test name="BTH6 Alert Tests (SeleniumEasy)">
         <classes>
-            <class name="com.BTH6.testcases.BTH6_AlertTest"/>
+            <class name="com.BTH6.tests.BTH6_AlertTest"/>
         </classes>
     </test>
 
     <test name="BTH6 Actions &amp; Robot Tests">
         <classes>
-            <class name="com.BTH6.testcases.BTH6_ActionsRobotTest"/>
+            <class name="com.BTH6.tests.BTH6_ActionsRobotTest"/>
         </classes>
     </test>
 
     <test name="BTH6 Popup Window Tests">
         <classes>
-            <class name="com.BTH6.testcases.BTH6_PopupWindowTest"/>
+            <class name="com.BTH6.tests.BTH6_PopupWindowTest"/>
         </classes>
     </test>
 
     <test name="BTH6 iFrame Tests">
         <classes>
-            <class name="com.BTH6.testcases.BTH6_IFrameTest"/>
+            <class name="com.BTH6.tests.BTH6_IFrameTest"/>
         </classes>
     </test>
 
     <test name="BTH6 Previous Labs with Actions Class">
         <classes>
-            <class name="com.BTH6.testcases.BTH6_ActionPreviousLabsTest"/>
+            <class name="com.BTH6.tests.BTH6_ActionPreviousLabsTest"/>
         </classes>
     </test>
 

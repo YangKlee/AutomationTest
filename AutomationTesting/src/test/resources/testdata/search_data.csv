@@ -1,0 +1,5 @@
+testCase,keyword,expectResults,expectedMatchText
+TC_SEARCH_CSV_01,Blue Top,true,Blue Top
+TC_SEARCH_CSV_02,Jeans,true,Jeans
+TC_SEARCH_CSV_03,Top,true,Top
+TC_SEARCH_CSV_04,xyznonexistentproduct999,false,

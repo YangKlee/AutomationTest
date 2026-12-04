@@ -27,6 +27,8 @@
 	</section>
 	<section name="Maven2ProjectWizardArchifactPage">
 		<list key="package">
+			<item value="com.AutomationTesting"/>
+			<item value="com.BTH_1"/>
 			<item value="com.AutotestingSelenium"/>
 			<item value="com.BTH3.BTH5_Maven"/>
 			<item value="com.BTH3.BTH4_Maven"/>
@@ -38,6 +40,8 @@
 			<item value="com.BTH3"/>
 		</list>
 		<list key="artifactId">
+			<item value="AutomationTesting"/>
+			<item value="BTH_1"/>
 			<item value="AutotestingSelenium"/>
 			<item value="BTH5_Maven"/>
 			<item value="BTH4_Maven"/>

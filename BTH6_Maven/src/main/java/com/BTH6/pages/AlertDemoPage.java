@@ -8,20 +8,17 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
+import com.BTH6.utils.LogUtils;
 
 /**
- * POM cho bài thực hành Alert sử dụng http://demo.seleniumeasy.com/javascript-alert-box-demo.html
- * (Tự động dùng bản HTML nội bộ cùng cấu trúc DOM/XPath nếu trang demo.seleniumeasy.com không phản hồi).
+ * Page Object cho bài thực hành Alert (SeleniumEasy).
+ * Tự động chuyển sang bản HTML nội bộ cùng cấu trúc DOM/XPath nếu URL chính không phản hồi.
  */
-public class AlertDemoPage {
+public class AlertDemoPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "http://demo.seleniumeasy.com/javascript-alert-box-demo.html";
-
-    // Exact SeleniumEasy locators
+    // ==================== LOCATORS ====================
     private final By simpleAlertBtn = By.xpath("//*[@id='easycont']/div/div[2]/div[1]/div[2]/button");
     private final By confirmAlertBtn = By.xpath("//*[@id='easycont']/div/div[2]/div[2]/div[2]/button");
     private final By confirmResultMsg = By.id("confirm-demo");
@@ -31,38 +28,39 @@ public class AlertDemoPage {
     private boolean usingLocalFallback = false;
 
     public AlertDemoPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
+
+    // ==================== BUSINESS METHODS ====================
 
     public void openPage() {
         usingLocalFallback = false;
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
+        String targetUrl = ConfigReader.get("url.alert.demo");
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getAlertFallbackTimeout()));
         try {
-            driver.get(PAGE_URL);
-            validateHelper.waitForPageLoaded();
+            openUrl(targetUrl);
             if (driver.findElements(simpleAlertBtn).isEmpty()) {
                 loadLocalFallback();
             }
         } catch (Exception e) {
-            System.out.println("[AlertDemoPage] Không thể truy cập " + PAGE_URL
-                    + " (" + e.getClass().getSimpleName() + "). Chuyển sang bản HTML nội bộ cùng cấu trúc.");
+            LogUtils.warn("[AlertDemoPage] Không thể truy cập " + targetUrl
+                    + " (" + e.getClass().getSimpleName() + "). Chuyển sang bản HTML nội bộ.");
             loadLocalFallback();
         } finally {
-            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getPageLoadTimeout()));
         }
     }
 
     private void loadLocalFallback() {
         usingLocalFallback = true;
-        URL resource = getClass().getClassLoader().getResource("seleniumeasy-alert-demo.html");
+        String fallbackResource = ConfigReader.get("url.alert.fallback", "testdata/seleniumeasy-alert-demo.html");
+        URL resource = getClass().getClassLoader().getResource(fallbackResource);
         if (resource != null) {
-            driver.get(resource.toExternalForm());
+            openUrl(resource.toExternalForm());
         } else {
-            Path fallbackPath = Paths.get("src", "test", "resources", "seleniumeasy-alert-demo.html").toAbsolutePath();
-            driver.get(fallbackPath.toUri().toString());
+            Path fallbackPath = Paths.get("src", "test", "resources", fallbackResource).toAbsolutePath();
+            openUrl(fallbackPath.toUri().toString());
         }
-        validateHelper.waitForPageLoaded();
     }
 
     public boolean isUsingLocalFallback() {
@@ -70,42 +68,42 @@ public class AlertDemoPage {
     }
 
     public void clickSimpleAlertButton() {
-        validateHelper.clickElement(simpleAlertBtn);
+        clickElement(simpleAlertBtn);
     }
 
     public void clickConfirmAlertButton() {
-        validateHelper.clickElement(confirmAlertBtn);
+        clickElement(confirmAlertBtn);
     }
 
     public void clickPromptAlertButton() {
-        validateHelper.clickElement(promptAlertBtn);
+        clickElement(promptAlertBtn);
     }
 
     public String getAlertMessage() {
-        return validateHelper.getAlertText();
+        return getAlertText();
     }
 
-    public void acceptAlert() {
-        validateHelper.acceptAlert();
+    public void acceptAlertDialog() {
+        acceptAlert();
     }
 
-    public void dismissAlert() {
-        validateHelper.dismissAlert();
+    public void dismissAlertDialog() {
+        dismissAlert();
     }
 
     public void enterPromptAndAccept(String text) {
-        validateHelper.sendKeysToAlert(text, true);
+        sendKeysToAlert(text, true);
     }
 
     public void dismissPrompt() {
-        validateHelper.dismissAlert();
+        dismissAlert();
     }
 
     public String getConfirmResultText() {
-        return validateHelper.getText(confirmResultMsg);
+        return getText(confirmResultMsg);
     }
 
     public String getPromptResultText() {
-        return validateHelper.getText(promptResultMsg);
+        return getText(promptResultMsg);
     }
 }

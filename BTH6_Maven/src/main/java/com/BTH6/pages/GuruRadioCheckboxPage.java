@@ -6,40 +6,37 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho Guru99 Radio & Checkbox - dùng Actions class để click thay cho WebElement.click()
+ * Page Object cho Guru99 Radio & Checkbox.
  */
-public class GuruRadioCheckboxPage {
+public class GuruRadioCheckboxPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "https://demo.guru99.com/test/radio.html";
-
+    // ==================== LOCATORS ====================
     private final By radioButtons = By.cssSelector("input[type='radio']");
     private final By checkboxes = By.cssSelector("input[type='checkbox']");
 
     public GuruRadioCheckboxPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public void openPage() {
-        driver.get(PAGE_URL);
-        validateHelper.waitForPageLoaded();
+        openUrl(ConfigReader.get("url.guru.radio"));
     }
 
     public void selectRadio(int index) {
-        List<WebElement> radios = validateHelper.getElements(radioButtons);
+        List<WebElement> radios = getElements(radioButtons);
         if (index >= 0 && index < radios.size()) {
-            validateHelper.clickElement(radios.get(index));
+            clickElement(radios.get(index));
         }
     }
 
     public boolean isRadioSelected(int index) {
-        List<WebElement> radios = validateHelper.getElements(radioButtons);
+        List<WebElement> radios = getElements(radioButtons);
         if (index >= 0 && index < radios.size()) {
             return radios.get(index).isSelected();
         }
@@ -47,17 +44,17 @@ public class GuruRadioCheckboxPage {
     }
 
     public void setCheckbox(int index, boolean checked) {
-        List<WebElement> boxes = validateHelper.getElements(checkboxes);
+        List<WebElement> boxes = getElements(checkboxes);
         if (index >= 0 && index < boxes.size()) {
             WebElement box = boxes.get(index);
             if (box.isSelected() != checked) {
-                validateHelper.clickElement(box);
+                clickElement(box);
             }
         }
     }
 
     public boolean isCheckboxSelected(int index) {
-        List<WebElement> boxes = validateHelper.getElements(checkboxes);
+        List<WebElement> boxes = getElements(checkboxes);
         if (index >= 0 && index < boxes.size()) {
             return boxes.get(index).isSelected();
         }
@@ -65,10 +62,10 @@ public class GuruRadioCheckboxPage {
     }
 
     public int getRadioCount() {
-        return validateHelper.getElements(radioButtons).size();
+        return getElements(radioButtons).size();
     }
 
     public int getCheckboxCount() {
-        return validateHelper.getElements(checkboxes).size();
+        return getElements(checkboxes).size();
     }
 }

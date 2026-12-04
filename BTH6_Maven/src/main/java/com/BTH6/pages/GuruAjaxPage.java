@@ -7,55 +7,52 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.BTH6.base.ValidateHelper;
+import com.BTH6.base.BasePage;
+import com.BTH6.utils.ConfigReader;
 
 /**
- * POM cho Guru99 Ajax Radio - dùng Actions class để click thay cho WebElement.click()
+ * Page Object cho Guru99 Ajax Radio.
  */
-public class GuruAjaxPage {
+public class GuruAjaxPage extends BasePage {
 
-    private final WebDriver driver;
-    private final ValidateHelper validateHelper;
-
-    public static final String PAGE_URL = "http://demo.guru99.com/test/ajax.html";
-
+    // ==================== LOCATORS ====================
     private final By radioYes = By.id("yes");
     private final By radioNo = By.id("no");
     private final By buttonCheck = By.id("buttoncheck");
     private final By radioElements = By.name("name");
 
     public GuruAjaxPage(WebDriver driver) {
-        this.driver = driver;
-        this.validateHelper = new ValidateHelper(driver);
+        super(driver);
     }
 
+    // ==================== BUSINESS METHODS ====================
+
     public void openPage() {
-        driver.get(PAGE_URL);
-        validateHelper.waitForPageLoaded();
+        openUrl(ConfigReader.get("url.guru.ajax"));
     }
 
     public void selectRadioYes() {
-        validateHelper.clickElement(radioYes);
+        clickElement(radioYes);
     }
 
     public void selectRadioNo() {
-        validateHelper.clickElement(radioNo);
+        clickElement(radioNo);
     }
 
     public void clickCheckButton() {
-        validateHelper.clickElement(buttonCheck);
+        clickElement(buttonCheck);
     }
 
     public boolean isRadioYesSelected() {
-        return driver.findElement(radioYes).isSelected();
+        return isElementSelected(radioYes);
     }
 
-    public List<WebElement> getAllRadioButtons() {
-        return validateHelper.getElements(radioElements);
+    public int getRadioButtonCount() {
+        return getElements(radioElements).size();
     }
 
     public List<String> getAllRadioValues() {
-        List<WebElement> radios = getAllRadioButtons();
+        List<WebElement> radios = getElements(radioElements);
         List<String> values = new ArrayList<>();
         for (WebElement radio : radios) {
             values.add(radio.getDomProperty("value"));

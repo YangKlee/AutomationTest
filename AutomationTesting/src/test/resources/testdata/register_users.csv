@@ -1,0 +1,2 @@
+testCase,name,email,password,title,day,month,year,newsletter,optin,firstName,lastName,company,address1,address2,country,state,city,zipcode,mobileNumber
+TC_REG_CSV_01,Csv Auto User,pom_reg_csv_{unique}@example.com,Pass@12345,Mrs,20,July,1997,true,true,Csv,User,Selenium Tech,456 Automation Ave,Floor 3,Canada,Ontario,Toronto,M5V 2T6,0912345678
